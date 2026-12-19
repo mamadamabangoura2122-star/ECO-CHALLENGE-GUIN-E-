@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123c2b">
+  <meta name="description" content="MPMIR DIGITAL — Mon pays, Mon identité, ma responsabilité">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>MPMIR DIGITAL</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand-mark">MP</div>
+  <div><strong>MPMIR DIGITAL</strong><small>Mon pays, Mon identité, ma responsabilité</small></div>
+</header>
+<main>
+  <section id="setup" class="panel notice" hidden>
+    <h1>Configuration nécessaire</h1>
+    <p>Ajoute l'URL du projet Supabase et la clé publique (publishable) dans le fichier <code>app.js</code>, puis recharge cette page.</p>
+  </section>
+  <section id="auth" class="panel auth">
+    <p class="eyebrow">ESPACE NUMÉRIQUE CITOYEN</p>
+    <h1>Bienvenue</h1>
+    <p class="muted">Connecte-toi ou crée un compte partenaire.</p>
+    <label>Adresse e-mail<input id="email" type="email" autocomplete="email" placeholder="exemple@email.com"></label>
+    <label>Mot de passe<input id="password" type="password" autocomplete="current-password" placeholder="Au moins 6 caractères"></label>
+    <div class="actions"><button id="login">Se connecter</button><button id="signup" class="secondary">Créer un compte</button></div>
+    <p id="authmsg" class="message" role="status"></p>
+    <p class="tiny">Les nouveaux comptes sont créés avec le rôle Partenaire.</p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="welcome panel">
+      <div><p class="eyebrow">TABLEAU DE BORD</p><h1 id="hello">Bienvenue</h1><span id="role" class="pill"></span></div>
+      <button id="logout" class="secondary small">Déconnexion</button>
+    </div>
+    <section id="partner" class="panel" hidden>
+      <h2>Envoyer une contribution</h2>
+      <p class="muted">Les documents, photos et rapports sont soumis à validation avant leur publication.</p>
+      <label>Titre de la soumission<input id="title" maxlength="140" placeholder="Ex. Rapport d'activité"></label>
+      <label>Type de contenu<select id="kind"><option>Document</option><option>Photo</option><option>Rapport</option><option>Autre</option></select></label>
+      <label>Choisir un fichier<input id="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.txt"></label>
+      <button id="submit">Soumettre pour validation</button>
+      <p id="submitmsg" class="message" role="status"></p>
+      <h2>Mes soumissions</h2><div id="mine" class="items"></div>
+    </section>
+    <section id="admin" class="panel" hidden>
+      <h2>Administration</h2>
+      <p class="muted">Examine les contributions avant leur publication dans l'espace commun.</p>
+      <div id="pending" class="items"></div>
+    </section>
+    <section class="panel">
+      <h2>Bibliothèque commune</h2>
+      <p class="muted">Seuls les contenus validés par l'administration apparaissent ici.</p>
+      <div id="library" class="items"></div>
+    </section>
+  </section>
+</main>
+<footer>MPMIR DIGITAL · Citoyenneté, patriotisme et responsabilité nationale</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./app.js"></script>
+</body>
+</html>

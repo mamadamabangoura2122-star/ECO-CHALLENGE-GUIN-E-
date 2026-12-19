@@ -1,0 +1,36 @@
+MPMIR DIGITAL — GUIDE DE MISE EN SERVICE
+
+Ce dossier contient le code source d'une application web progressive (PWA), installable depuis Chrome sur Android. Ce n'est pas encore un APK natif.
+
+1) BASE DE DONNÉES
+- Ouvrir Supabase > projet MPMIR > SQL Editor > New query.
+- Copier tout le fichier schema.sql et appuyer sur Run.
+- Vérifier qu'il n'y a pas d'erreur.
+
+2) CLÉS SUPABASE
+- Dans Supabase > Project Settings > API (ou API Keys).
+- Copier Project URL et la Publishable key uniquement.
+- Dans app.js, remplacer COLLE_ICI_TON_PROJECT_URL et COLLE_ICI_TA_PUBLISHABLE_KEY.
+- Ne jamais utiliser ni partager la clé secret/service_role.
+
+3) COMPTE ADMINISTRATEUR
+- Créer d'abord le compte du responsable depuis l'application avec son adresse e-mail.
+- Dans SQL Editor, exécuter la requête de promotion commentée à la fin de schema.sql en remplaçant ADRESSE_EMAIL_DU_RESPONSABLE par l'adresse exacte du responsable.
+- Ne pas donner le rôle admin aux partenaires.
+
+4) HÉBERGEMENT HTTPS
+- Publier tous les fichiers du dossier sur un hébergement statique HTTPS (par exemple Netlify ou Vercel).
+- Ouvrir l'adresse HTTPS publiée dans Chrome Android.
+- Menu Chrome ⋮ > Installer l'application ou Ajouter à l'écran d'accueil.
+
+5) TESTS
+- Créer un compte partenaire, se connecter, envoyer un fichier de test.
+- Vérifier qu'il apparaît En attente et qu'il n'est pas dans la bibliothèque commune.
+- Se connecter avec le compte administrateur, valider le fichier.
+- Vérifier que le fichier apparaît ensuite dans la bibliothèque commune.
+
+LIMITES / SÉCURITÉ
+- Les fichiers sont privés dans Supabase Storage, limite 15 Mo.
+- Les partenaires ne peuvent pas s'attribuer le rôle administrateur via le formulaire.
+- Cette version est une PWA. La génération d'un APK Android natif est une étape séparée.
+- Avant une utilisation réelle, faire tester les règles d'accès et sauvegarder les données.
