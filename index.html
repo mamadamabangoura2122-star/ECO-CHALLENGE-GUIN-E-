@@ -1,65 +1,65 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#123c2b">
-  <meta name="description" content="MPMIR DIGITAL — Mon pays, Mon identité, ma responsabilité">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <title>MPMIR DIGITAL</title>
-</head>
-<body>
-<header class="top">
-  <div class="brand-mark">MP</div>
-  <div><strong>MPMIR DIGITAL</strong><small>Mon pays, Mon identité, ma responsabilité</small></div>
-</header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17432f"><title>MPMIR DIGITAL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--g:#17432f;--bg:#f3f6f4;--ink:#17251d;--muted:#65736b}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+header{background:linear-gradient(135deg,#123724,#286c48);color:#fff;padding:18px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:14px;padding:3px}
+h1{font-size:17px;line-height:1.25;margin:0}header p{color:#e2eee6;margin:6px 0 0;font-size:12px}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.welcome{margin:16px 2px}.welcome h2{font-size:22px;margin:0 0 5px}.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.stat,.panel,.tile{background:white;border:1px solid #e2e9e4;border-radius:15px;padding:14px}
+.stat strong{font-size:22px;display:block;color:var(--g)}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{text-align:left;min-height:105px;color:var(--ink);cursor:pointer}.tile b{display:block;margin:8px 0 3px}.tile small{color:var(--muted)}.ico{font-size:23px}
+.panel{margin-top:14px}.panel h3{margin:0 0 12px;font-size:16px}button{border:0;background:var(--g);color:white;border-radius:11px;padding:11px 14px;font-weight:650;cursor:pointer}
+button.secondary{background:#e8f0eb;color:var(--g)}button.danger{background:#a33333}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d5dfd8;border-radius:10px;background:white;font:inherit;margin:5px 0 10px}
+label{font-size:13px;font-weight:650}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.item{padding:11px 0;border-bottom:1px solid #edf1ee}.item:last-child{border:0}.item b{display:block}.item small{color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dfe7e1;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:5px 8px;font-size:11px}nav button.active{color:var(--g);background:#edf4ef}
+.view{display:none}.view.active{display:block}.notice{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:12px;font-size:12px;color:#6d571b;margin-top:12px}
+footer{text-align:center;color:#8a968e;font-size:11px;padding:18px}@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><div class="brand"><img class="logo" src="logo-mpmir.jpg" alt="Logo Préservation et Conservation Verte"><div><h1>MON PAYS, MON IDENTITÉ,<br>MA RESPONSABILITÉ</h1><p>MPMIR DIGITAL · Plateforme documentaire du projet</p></div></div></header>
 <main>
-  <section id="setup" class="panel notice" hidden>
-    <h1>Configuration nécessaire</h1>
-    <p>Ajoute l'URL du projet Supabase et la clé publique (publishable) dans le fichier <code>app.js</code>, puis recharge cette page.</p>
-  </section>
-  <section id="auth" class="panel auth">
-    <p class="eyebrow">ESPACE NUMÉRIQUE CITOYEN</p>
-    <h1>Bienvenue</h1>
-    <p class="muted">Connecte-toi ou crée un compte partenaire.</p>
-    <label>Adresse e-mail<input id="email" type="email" autocomplete="email" placeholder="exemple@email.com"></label>
-    <label>Mot de passe<input id="password" type="password" autocomplete="current-password" placeholder="Au moins 6 caractères"></label>
-    <div class="actions"><button id="login">Se connecter</button><button id="signup" class="secondary">Créer un compte</button></div>
-    <p id="authmsg" class="message" role="status"></p>
-    <p class="tiny">Les nouveaux comptes sont créés avec le rôle Partenaire.</p>
-  </section>
-
-  <section id="app" hidden>
-    <div class="welcome panel">
-      <div><p class="eyebrow">TABLEAU DE BORD</p><h1 id="hello">Bienvenue</h1><span id="role" class="pill"></span></div>
-      <button id="logout" class="secondary small">Déconnexion</button>
-    </div>
-    <section id="partner" class="panel" hidden>
-      <h2>Envoyer une contribution</h2>
-      <p class="muted">Les documents, photos et rapports sont soumis à validation avant leur publication.</p>
-      <label>Titre de la soumission<input id="title" maxlength="140" placeholder="Ex. Rapport d'activité"></label>
-      <label>Type de contenu<select id="kind"><option>Document</option><option>Photo</option><option>Rapport</option><option>Autre</option></select></label>
-      <label>Choisir un fichier<input id="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.txt"></label>
-      <button id="submit">Soumettre pour validation</button>
-      <p id="submitmsg" class="message" role="status"></p>
-      <h2>Mes soumissions</h2><div id="mine" class="items"></div>
-    </section>
-    <section id="admin" class="panel" hidden>
-      <h2>Administration</h2>
-      <p class="muted">Examine les contributions avant leur publication dans l'espace commun.</p>
-      <div id="pending" class="items"></div>
-    </section>
-    <section class="panel">
-      <h2>Bibliothèque commune</h2>
-      <p class="muted">Seuls les contenus validés par l'administration apparaissent ici.</p>
-      <div id="library" class="items"></div>
-    </section>
-  </section>
-</main>
-<footer>MPMIR DIGITAL · Citoyenneté, patriotisme et responsabilité nationale</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./app.js"></script>
-</body>
-</html>
+<section id="home" class="view active"><div class="welcome"><h2>Tableau de bord</h2><div class="muted">Bienvenue dans votre espace de projet.</div></div>
+<div class="stats"><div class="stat"><strong id="docCount">0</strong><span>Documents</span></div><div class="stat"><strong id="actCount">0</strong><span>Activités</span></div><div class="stat"><strong id="partnerCount">0</strong><span>Partenaires</span></div></div>
+<div class="grid">
+<button class="tile" onclick="show('documents')"><span class="ico">📁</span><b>Documents</b><small>Classer les fichiers</small></button>
+<button class="tile" onclick="show('activities')"><span class="ico">🗓️</span><b>Activités</b><small>Suivre les actions</small></button>
+<button class="tile" onclick="show('partners')"><span class="ico">👥</span><b>Partenaires</b><small>Répertoire de contacts</small></button>
+<button class="tile" onclick="show('reports')"><span class="ico">📊</span><b>Rapports</b><small>Consulter le résumé</small></button></div>
+<div class="panel"><h3>Identité du projet</h3><b>Mon pays, Mon identité, ma responsabilité</b><p class="muted">Projet international · Citoyenneté, patriotisme et responsabilité nationale</p><p class="muted">Responsable : ELYZAKPEZEMILLIMOUNO</p><p class="muted">Public cible : Jeunes, communautés et institutions</p></div>
+<div class="notice"><b>Version initiale hors connexion.</b> Les données et fichiers ajoutés sont enregistrés localement sur cet appareil. Le partage sécurisé entre plusieurs téléphones nécessite un serveur et des comptes partenaires.</div></section>
+<section id="documents" class="view"><div class="welcome"><h2>Centre documentaire</h2><div class="muted">Ajouter et retrouver les pièces du projet.</div></div>
+<div class="panel"><h3>Ajouter un document</h3><label>Nom du document</label><input id="docName" placeholder="Ex. Présentation générale"><label>Catégorie</label><select id="docCategory"><option>Présentation du projet</option><option>Documents administratifs</option><option>Budget et financement</option><option>Rapports d'activités</option><option>Photos et vidéos</option><option>Partenariats</option><option>Autres</option></select><label>Choisir un fichier</label><input id="docFile" type="file"><button onclick="addDocument()">Enregistrer le document</button></div><div class="panel"><h3>Documents enregistrés</h3><div id="docList">Aucun document pour le moment.</div></div></section>
+<section id="activities" class="view"><div class="welcome"><h2>Suivi des activités</h2><div class="muted">Consigner les actions et les résultats.</div></div><div class="panel"><h3>Nouvelle activité</h3><label>Intitulé</label><input id="actName" placeholder="Nom de l'activité"><label>Date</label><input id="actDate" type="date"><label>Description / résultat</label><textarea id="actDesc" rows="3"></textarea><button onclick="addActivity()">Enregistrer l'activité</button></div><div class="panel"><h3>Historique</h3><div id="actList">Aucune activité enregistrée.</div></div></section>
+<section id="partners" class="view"><div class="welcome"><h2>Partenaires</h2><div class="muted">Répertoire local des personnes et organisations.</div></div><div class="panel"><h3>Ajouter un partenaire</h3><label>Nom / organisation</label><input id="partnerName" placeholder="Nom de l'institution"><label>Rôle</label><input id="partnerRole" placeholder="Ex. Partenaire technique"><label>Contact facultatif</label><input id="partnerContact" placeholder="Téléphone ou e-mail"><button onclick="addPartner()">Enregistrer le partenaire</button></div><div class="panel"><h3>Répertoire</h3><div id="partnerList">Aucun partenaire enregistré.</div></div></section>
+<section id="reports" class="view"><div class="welcome"><h2>Rapports et synthèse</h2><div class="muted">État des informations enregistrées sur cet appareil.</div></div><div class="panel"><h3>Résumé du projet</h3><p id="reportText" class="muted"></p><button onclick="exportSummary()">Exporter le résumé (.txt)</button></div><div class="panel"><h3>Sauvegarde</h3><button class="secondary" onclick="backupData()">Exporter sauvegarde JSON</button><label>Restaurer une sauvegarde JSON</label><input type="file" id="restoreFile" accept=".json,application/json" onchange="restoreData(event)"></div><div class="notice">Cette version ne possède pas encore de comptes partenaires, de chiffrement ni de synchronisation multi-téléphones. Ne stockez pas de documents confidentiels avant l'ajout de ces protections.</div></section>
+<footer>MPMIR DIGITAL · Version de démarrage</footer></main>
+<nav><button class="active" data-page="home" onclick="show('home')">⌂<br>Accueil</button><button data-page="documents" onclick="show('documents')">▤<br>Documents</button><button data-page="activities" onclick="show('activities')">✓<br>Activités</button><button data-page="partners" onclick="show('partners')">♧<br>Partenaires</button><button data-page="reports" onclick="show('reports')">▥<br>Rapports</button></nav>
+<script>
+const DB='mpmir-digital-v1';let data={documents:[],activities:[],partners:[]};
+function load(){try{data=JSON.parse(localStorage.getItem(DB))||data}catch(e){}render()}function save(){localStorage.setItem(DB,JSON.stringify(data));render()}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));scrollTo(0,0);render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){docCount.textContent=data.documents.length;actCount.textContent=data.activities.length;partnerCount.textContent=data.partners.length;
+docList.innerHTML=data.documents.length?data.documents.map((d,i)=>`<div class="item"><b>${esc(d.name)}</b><small>${esc(d.category)} · ${esc(d.fileName)}</small><p><button class="secondary" onclick="downloadDoc(${i})">Ouvrir / télécharger</button> <button class="danger" onclick="removeItem('documents',${i})">Supprimer</button></p></div>`).join(''):'Aucun document pour le moment.';
+actList.innerHTML=data.activities.length?data.activities.map((a,i)=>`<div class="item"><b>${esc(a.name)}</b><small>${esc(a.date)}</small><p class="muted">${esc(a.desc)}</p><button class="danger" onclick="removeItem('activities',${i})">Supprimer</button></div>`).join(''):'Aucune activité enregistrée.';
+partnerList.innerHTML=data.partners.length?data.partners.map((p,i)=>`<div class="item"><b>${esc(p.name)}</b><small>${esc(p.role)} · ${esc(p.contact)}</small><p><button class="danger" onclick="removeItem('partners',${i})">Supprimer</button></p></div>`).join(''):'Aucun partenaire enregistré.';
+reportText.textContent=`${data.documents.length} document(s), ${data.activities.length} activité(s) et ${data.partners.length} partenaire(s) enregistrés sur cet appareil.`}
+function addDocument(){let n=docName.value.trim(),f=docFile.files[0];if(!n||!f){alert('Indiquez un nom et choisissez un fichier.');return}let r=new FileReader();r.onload=()=>{data.documents.unshift({name:n,category:docCategory.value,fileName:f.name,data:r.result});save();docName.value='';docFile.value='';alert('Document enregistré localement.')};r.readAsDataURL(f)}
+function downloadDoc(i){let d=data.documents[i],a=document.createElement('a');a.href=d.data;a.download=d.fileName;a.click()}
+function addActivity(){if(!actName.value.trim()){alert('Indiquez le nom de l’activité.');return}data.activities.unshift({name:actName.value,date:actDate.value,desc:actDesc.value});save();actName.value='';actDate.value='';actDesc.value=''}
+function addPartner(){if(!partnerName.value.trim()){alert('Indiquez le nom du partenaire.');return}data.partners.unshift({name:partnerName.value,role:partnerRole.value,contact:partnerContact.value});save();partnerName.value='';partnerRole.value='';partnerContact.value=''}
+function removeItem(k,i){if(confirm('Supprimer cet élément ?')){data[k].splice(i,1);save()}}
+function out(n,c,t){let u=URL.createObjectURL(new Blob([c],{type:t})),a=document.createElement('a');a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
+function backupData(){out('mpmir-sauvegarde.json',JSON.stringify(data),'application/json')}
+function restoreData(e){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.documents||!x.activities||!x.partners)throw 0;data=x;save();alert('Sauvegarde restaurée.')}catch(e){alert('Sauvegarde invalide.')}};r.readAsText(e.target.files[0])}
+function exportSummary(){out('rapport-mpmir.txt','MON PAYS, MON IDENTITÉ, MA RESPONSABILITÉ\\nResponsable : ELYZAKPEZEMILLIMOUNO\\n'+reportText.textContent,'text/plain;charset=utf-8')}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});load();
+</script></body></html>

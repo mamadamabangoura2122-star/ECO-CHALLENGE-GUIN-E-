@@ -1,0 +1,4 @@
+MPMIR DIGITAL — VERSION AVEC LOGO
+Le logo fourni a été intégré à l'écran d'accueil.
+Prototype local : pas encore de comptes partenaires, chiffrement ni synchronisation multi-appareils.
+Pour utiliser le mode hors connexion PWA : héberger le dossier sur HTTPS, ouvrir dans Chrome Android puis choisir Installer l'application / Ajouter à l'écran d'accueil.

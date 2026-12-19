@@ -1,12 +1,1 @@
-{
-  "name": "MPMIR DIGITAL",
-  "short_name": "MPMIR",
-  "description": "Mon pays, Mon identité, ma responsabilité",
-  "lang": "fr",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f2f6f2",
-  "theme_color": "#123c2b",
-  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
-}
+{"name":"MPMIR DIGITAL","short_name":"MPMIR","start_url":"./index.html","display":"standalone","background_color":"#f3f6f4","theme_color":"#17432f","lang":"fr"}
