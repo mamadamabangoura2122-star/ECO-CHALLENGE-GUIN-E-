@@ -1,7 +1,7 @@
 // MPMIR DIGITAL — configuration Supabase
 // Utilise uniquement la Project URL et la Publishable key (jamais la clé secret/service_role).
-const SUPABASE_URL = "COLLE_ICI_TON_PROJECT_URL";
-const SUPABASE_KEY = "COLLE_ICI_TA_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://nxvyxjfdwtwjcuxygosu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WNjR3COKMr6CTTUQfYRbRA_lOjjUmBa";
 const BUCKET = "mpmir-files";
 let db=null,currentUser=null,currentProfile=null;
 const $=id=>document.getElementById(id);
