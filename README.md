@@ -1,1 +1,1 @@
-# mpmir-Digital
+# eco-challenge-guinee
